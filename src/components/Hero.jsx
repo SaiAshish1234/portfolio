@@ -81,24 +81,35 @@ export default function Hero() {
 
       {/* Main headline */}
       <h1
-        style={{
-          fontFamily: "'Syne', sans-serif",
-          fontSize: "clamp(3rem, 6vw, 5.5rem)",
-          fontWeight: 800,
-          lineHeight: 1.0,
-          letterSpacing: "-0.03em",
-          color: "#e8eaf0",
-          marginBottom: "0.25rem",
-          opacity: visible ? 1 : 0,
-          transition: "opacity 0.8s ease 0.3s",
-        }}
-      >
-        Full-Stack
-        <br />
-        <span style={{ color: "#38bdf8" }}>Developer</span>
-        <br />
-        &amp; Builder
-      </h1>
+  style={{
+    fontFamily: "'Syne', sans-serif",
+    fontSize: "clamp(3rem, 6vw, 5.5rem)",
+    fontWeight: 800,
+    lineHeight: 1.0,
+    letterSpacing: "-0.03em",
+    marginBottom: "0.25rem",
+    opacity: visible ? 1 : 0,
+    transition: "opacity 0.8s ease 0.3s",
+    background: "linear-gradient(105deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.1) 25%, rgba(56,189,248,0.8) 50%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.9) 100%)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    backgroundClip: "text",
+    filter: "drop-shadow(0 0 20px rgba(56,189,248,0.4))",
+  }}
+>
+  Full-Stack
+  <br />
+  <span style={{
+    background: "linear-gradient(105deg, rgba(255,255,255,0.9) 0%, rgba(56,189,248,0.3) 40%, rgba(255,255,255,0.05) 70%, rgba(56,189,248,0.9) 100%)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    backgroundClip: "text",
+  }}>
+    Developer
+  </span>
+  <br />
+  &amp; Builder
+</h1>
 
       {/* Rotating role tag */}
       <div
