@@ -28,18 +28,18 @@ const PROJECTS = [
     color: "#a78bfa",
   },
   {
-    id: 3,
-    title: "Next Project",
-    description:
-      "Something new is in the works. Check back soon — or reach out if you'd like to collaborate on something together.",
-    tags: [],
-    category: null,
-    status: "planned",
-    github: null,
-    demo: null,
-    icon: "ti-plus",
-    color: "#475569",
-  },
+  id: 3,
+  title: "BugSnap",
+  description:
+    "AI-powered developer tool that explains cryptic error messages in plain English, identifies the root cause, and provides a working code fix. Built with React and Gemini API.",
+  tags: ["React", "Gemini AI", "Vite", "localStorage"],
+  category: "Developer Tool",
+  status: "live",
+  github: "https://github.com/SaiAshish1234/bugsnap",
+  demo: "https://bugsnap-ten.vercel.app",
+  icon: "ti-bug",
+  color: "#00ff41",
+},
 ];
 
 const STATUS_CONFIG = {
