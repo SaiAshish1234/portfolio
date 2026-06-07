@@ -40,7 +40,34 @@ const PROJECTS = [
   icon: "ti-bug",
   color: "#00ff41",
 },
+{
+  id: 4,
+  title: "ResumeX",
+  description:
+    "AI-powered resume analyzer with job match scoring. Upload a PDF resume, paste a job description, and get an instant score, strengths, weaknesses, and missing keyword analysis. Built with React + FastAPI + Gemini API.",
+  tags: ["React", "FastAPI", "Python", "Gemini AI", "REST API"],
+  category: "Full-Stack",
+  status: "live",
+  github: "https://github.com/SaiAshish1234/resumex",
+  demo: "https://resumex-eight.vercel.app",
+  icon: "ti-file-cv",
+  color: "#ffffff",
+},
+{
+  id: 5,
+  title: "Ransomware Simulator",
+  description:
+    "Sandboxed ransomware behavior simulator and real-time blue team detector. Covers the full red team vs blue team loop — AES encryption, C2 beaconing, live file system monitoring, Shannon entropy analysis, and a Flask threat dashboard. MITRE ATT&CK mapped.",
+  tags: ["Python", "Flask", "Cybersecurity", "MITRE ATT&CK", "watchdog"],
+  category: "Cybersecurity",
+  status: "live",
+  github: "https://github.com/SaiAshish1234/ransomware-sim",
+  demo: "#",
+  icon: "ti-shield-lock",
+  color: "#f87171",
+},
 ];
+
 
 const STATUS_CONFIG = {
   live: { label: "Live", color: "#34d399", bg: "rgba(52,211,153,0.08)", border: "rgba(52,211,153,0.2)" },
