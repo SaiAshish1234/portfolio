@@ -1,0 +1,302 @@
+@import 'tailwindcss';
+
+/* Design tokens. Every colour, font, radius, shadow and motion value the site
+   uses is declared here and documented live at /styleguide. */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-paper: #f2efe9;
+  --color-surface: #faf8f3;
+  --color-mist: #e8e3d9;
+  --color-line: #ded8cc;
+  --color-line-strong: #c5bcab;
+  --color-ink: #16161a;
+  --color-ink-2: #2a2a2f;
+  --color-muted: #5b5852;
+  --color-faint: #9a958a;
+  --color-accent: #2f3bff;
+  --color-teal: #9a90e8;
+  --color-teal-deep: #4a4390;
+  --color-teal-soft: #ece9fb;
+  --color-success: #2d6a4f;
+  --color-danger: #b0392c;
+  --color-scrim: #0e0f11;
+
+  --text-2xs: 0.6875rem;
+  --text-hero: clamp(4.25rem, 0.6rem + 9.6vw, 10.75rem);
+  --text-hero--line-height: 0.92;
+  --text-display: clamp(3rem, 1.4rem + 4.6vw, 6rem);
+  --text-display--line-height: 0.92;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 1px 2px rgb(23 24 27 / 0.04), 0 16px 40px -24px rgb(23 24 27 / 0.22);
+  --shadow-float: 0 2px 6px rgb(23 24 27 / 0.06), 0 30px 70px -30px rgb(23 24 27 / 0.4);
+  --shadow-focus: 0 0 0 3px rgb(58 101 112 / 0.35);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 700ms;
+  --duration-slide: 1100ms;
+  --duration-float: 7s;
+
+  --animate-float: float var(--duration-float) var(--ease-in-out-soft) infinite alternate;
+  --animate-fade-up: fade-up var(--duration-slow) var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes float {
+    from { transform: translate3d(0, -0.6%, 0) rotate(-0.4deg); }
+    to { transform: translate3d(0, 0.9%, 0) rotate(0.5deg); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+  html {
+    background: var(--color-paper);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible,
+  [data-force='focus'] {
+    outline: 2px solid var(--color-teal-deep);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #fff;
+  }
+  ::selection {
+    background: var(--color-teal-soft);
+    color: var(--color-ink);
+  }
+  img,
+  svg {
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Dark theme: override the same tokens, so every component follows. */
+html.dark {
+  color-scheme: dark;
+  --color-paper: #0e0f11;
+  --color-surface: #171614;
+  --color-mist: #23211f;
+  --color-line: #2e2b27;
+  --color-line-strong: #4a453f;
+  --color-ink: #f2efe9;
+  --color-ink-2: #e6e1d7;
+  --color-muted: #b5afa3;
+  --color-faint: #7a756c;
+  --color-accent: #7a86ff;
+  --color-teal: #b8b0ff;
+  --color-teal-deep: #9a90e8;
+  --color-teal-soft: #2a2740;
+  --color-success: #6fbf8a;
+  --color-danger: #e07a6a;
+  --color-scrim: #000000;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -24px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 2px 6px rgb(0 0 0 / 0.4), 0 30px 70px -30px rgb(0 0 0 / 0.7);
+}
+html.dark body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+html.dark .grain {
+  opacity: 0.12;
+}
+
+/* The tight grotesque used for the name, page titles and big numbers. */
+@utility font-display {
+  font-family: 'Bricolage Grotesque', 'Inter', ui-sans-serif, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/* The heavy cut of the same grotesque, for the closing call to action. */
+@utility font-display-bold {
+  font-family: 'Bricolage Grotesque', 'Inter', ui-sans-serif, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 32px;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* An underline that grows from the left on hover, used by text links. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size var(--duration-base) var(--ease-out-soft);
+  &:hover,
+  &:focus-visible,
+  &[data-force='hover'],
+  &[aria-current='page'] {
+    background-size: 100% 1px;
+  }
+}
+
+/* Drifting colour fields behind the hero. */
+.fluid-blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(64px);
+  will-change: transform;
+}
+.fluid-blob-a {
+  top: -25%;
+  right: -12%;
+  height: 95%;
+  width: 70%;
+  background: radial-gradient(closest-side, rgb(47 59 255 / 0.72), transparent);
+  animation: drift-a 24s var(--ease-in-out-soft) infinite alternate;
+}
+.fluid-blob-b {
+  top: -10%;
+  left: -12%;
+  height: 80%;
+  width: 62%;
+  background: radial-gradient(closest-side, rgb(255 106 61 / 0.62), transparent);
+  animation: drift-b 30s var(--ease-in-out-soft) infinite alternate;
+}
+.fluid-blob-c {
+  top: 22%;
+  left: 32%;
+  height: 70%;
+  width: 56%;
+  background: radial-gradient(closest-side, rgb(255 196 120 / 0.7), transparent);
+  animation: drift-c 34s var(--ease-in-out-soft) infinite alternate;
+}
+.fluid-blob-d {
+  top: 45%;
+  right: 12%;
+  height: 50%;
+  width: 40%;
+  background: radial-gradient(closest-side, rgb(196 170 255 / 0.55), transparent);
+  animation: drift-b 28s var(--ease-in-out-soft) infinite alternate;
+}
+
+/* A fine grain over the gradient, so it does not look like flat plastic. */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.22;
+}
+
+/* The stack strip on the home page. */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(8%, 6%, 0) scale(1.12); }
+}
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(-9%, 8%, 0) scale(0.94); }
+}
+@keyframes drift-c {
+  from { transform: translate3d(0, 0, 0) scale(0.96); }
+  to { transform: translate3d(6%, -7%, 0) scale(1.1); }
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-blob,
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-mist) 0%, var(--color-surface) 50%, var(--color-mist) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
