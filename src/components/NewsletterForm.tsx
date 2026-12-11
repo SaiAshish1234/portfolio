@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 
-import { postJson } from '../lib/api'
 import { KEYS, useStored } from '../lib/storage'
+import { sendEmail, EMAILJS_TEMPLATE_SUBSCRIBE } from '../lib/emailjs'
 import { validateSubscribe } from '../shared/validation'
 import { Button } from './Button'
 import { Field, FormMessage, Input } from './Field'
@@ -20,11 +20,21 @@ export function NewsletterForm() {
     if (errors.email) return setError(errors.email)
     setBusy(true)
     setError(undefined)
-    const res = await postJson('/api/subscribe', { email })
-    setBusy(false)
-    if (!res.ok) return setError(res.fieldErrors?.email ?? res.error)
-    setSubscribed(email.trim())
-    setEmail('')
+    try {
+      await sendEmail(EMAILJS_TEMPLATE_SUBSCRIBE, {
+        name: '',
+        time: '',
+        message: `New subscriber: ${email.trim()}`,
+        email: email.trim(),
+        subscriber_email: email.trim(),
+      })
+      setBusy(false)
+      setSubscribed(email.trim())
+      setEmail('')
+    } catch {
+      setBusy(false)
+      setError('Could not subscribe. Please try again.')
+    }
   }
 
   if (subscribed) {

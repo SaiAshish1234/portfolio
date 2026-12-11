@@ -2,8 +2,8 @@ import { ArrowRight, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 
 import { BUDGETS, PROJECT_TYPES, TIMELINES } from '../data'
-import { postJson } from '../lib/api'
 import { KEYS, useStored } from '../lib/storage'
+import { sendEmail, EMAILJS_TEMPLATE_ENQUIRY } from '../lib/emailjs'
 import { validateEnquiry, type EnquiryInput, type FieldErrors } from '../shared/validation'
 import { Button } from './Button'
 import { Chip } from './Chip'
@@ -49,16 +49,25 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
       return
     }
     setBusy(true)
-    const res = await postJson<{ reference: string }>('/api/enquiries', v)
-    setBusy(false)
-    if (!res.ok) {
-      setErrors(res.fieldErrors ?? {})
-      setStatus({ tone: 'error', text: res.error })
-      if (res.fieldErrors) focusFirstError(res.fieldErrors)
-      return
+    const ref = `AI-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
+    try {
+      await sendEmail(EMAILJS_TEMPLATE_ENQUIRY, {
+        name: v.name,
+        time: v.timeline,
+        message: v.message,
+        email: v.email,
+        company: v.company,
+        project_type: v.projectType,
+        budget: v.budget,
+        timeline: v.timeline,
+      })
+      setBusy(false)
+      setStatus({ tone: 'success', text: `Thanks, ${v.name.split(' ')[0]}. Your reference is ${ref}. I reply within two working days.` })
+      setDraft(EMPTY)
+    } catch {
+      setBusy(false)
+      setStatus({ tone: 'error', text: 'Something went wrong sending your message. Please try again or email me directly.' })
     }
-    setStatus({ tone: 'success', text: `Thanks, ${v.name.split(' ')[0]}. Your reference is ${res.data.reference}. I reply within two working days.` })
-    setDraft(EMPTY)
   }
 
   const hasDraft = Object.values(v).some(Boolean)
